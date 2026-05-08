@@ -7,81 +7,148 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
 <style>
-body {
-    background-image: url('https://i.pinimg.com/1200x/e0/10/61/e010618d099b78f2c1eb4b9235993772.jpg');
-    background-size: cover;
-    background-repeat: repeat;
-    font-family: Arial, sans-serif;
-    font-size: 0.9rem; 
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    width:100%;
+  min-height:100vh;
+
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background-image:url('https://i.pinimg.com/736x/4e/40/bb/4e40bb305268df8e6fb08c6b5070a25a.jpg');
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+}
+
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+ width:220px;
+ height:100vh;
+    background-color:rgba(33, 63, 53, 0.781);
+    border-right:1px solid rgba(255,255,255,0.1);
+}
+
+.logo{
+    text-align:center;
+    padding:20px;
+    border-bottom:1px solid rgba(255,255,255,0.15);
+}
+
+.logo img{
+    width:90px;
+}
+
+.sidebar a{
+    display:block;
+    color:white;
+ text-decoration:none;
+padding:18px 25px;
+ border-bottom:1px solid rgba(255,255,255,0.12);
+    transition:0.3s;
+}
+
+.sidebar a:hover{
+    background-color:rgba(255,255,255,0.08);
+}
+
+.main{
+    margin-left:220px;
+    width:calc(100% - 220px);
+    padding:40px;
+}
+
+h1{
+    color:white;
+    text-align:center;
+    margin-bottom:40px;
+    text-shadow:2px 2px 6px black;
+}
+
+.row{
+    row-gap:30px;
+}
+
+.notebook-card{
+    background-color:rgba(10,25,20,0.75);
+    border-radius:18px;
+  overflow:hidden;
+    backdrop-filter:blur(6px);
+ box-shadow:0 4px 15px rgba(0,0,0,0.35);
+    transition:0.3s;
+    height:100%;
 }
 
 
-.sidebar {
-    position: fixed;
-    left: 0;
-    top: 0;
-    width: 160px; 
-    height: 100%;
-    background-color: rgba(56, 81, 65, 0.85);
-    padding-top: 15px;
+.card-banner{
+ height:140px;
+    background-size:cover;
+    background-position:center;
 }
 
-.sidebar a {
-    display: block;
-    color: white;
-    padding: 10px 15px; 
-    text-decoration: none;
-    font-size: 0.85rem;
+.card-content{
+    padding:25px;
+    text-align:center;
+  color:white;
 }
 
-.sidebar a:hover {
-    background-color: rgba(255,255,255,0.15);
+.card-content h4{
+    margin-bottom:10px;
+    font-size:32px;
 }
 
-
-.main {
-    margin-left: 180px; 
+.card-content p{
+    color:#d8d8d8;
+    margin-bottom:20px;
 }
 
-.card {
-    border-radius: 12px;
-    background-color: rgba(255, 255, 255, 0.8);
-    padding: 15px; 
-    height: 140px; 
-    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
-    transition: 0.2s;
+.btn-open{
+    background-color:#2e8b57;
+    color:white;
+ border:none;
+    padding:10px 25px;
+border-radius:10px;
+    transition:0.3s;
 }
 
-.card h4 {
-    font-size: 1.1rem; 
-    margin-bottom: 5px;
+.btn-open:hover{
+    background-color:#256f46;
 }
 
-.card p {
-    font-size: 0.8rem;
-    color: #555;
+.filipino{
+    background-image:url('https://i.pinimg.com/736x/ae/af/fb/aeaffb98068e14cd15c141f1fa38732a.jpg');
 }
 
-.card:hover {
-    transform: translateY(-5px); 
+.english{
+    background-image:url('https://i.pinimg.com/1200x/4a/ba/d6/4abad6605c225325b7503a2a37285e4e.jpg');
 }
 
-
-.btn-open {
-    background-color: #4CAF50;
-    color: white;
-    border-radius: 8px;
-    border: none;
-    padding: 4px 12px; 
-    font-size: 0.8rem;
+.math{
+    background-image:url('https://i.pinimg.com/736x/74/88/87/748887c99fa36af1e593997f9f597168.jpg');
 }
 
-.btn-open:hover {
-    background-color: #45a049;
+.science{
+    background-image:url('https://i.pinimg.com/1200x/b5/72/0e/b5720e4669bfb61b910b1e44ad521ee4.jpg');
 }
 
-h1 {
-    font-size: 1.8rem; 
+.ict{
+    background-image:url('https://i.pinimg.com/736x/24/7c/66/247c66c3c8886ed891fe7156754b3bde.jpg');
+}
+
+#output{
+    color:white;
+    text-align:center;
+    margin-top:20px;
+    font-weight:bold;
 }
 </style>
 </head>
@@ -89,78 +156,125 @@ h1 {
 <body>
 
 <div class="sidebar">
-    <a href="dashboard.html">Dashboard</a>
+
+    <div class="logo">
+              <img src="https://media.discordapp.net/attachments/1272862527491018796/1502086690062205050/J4KKHgAAAAZJREFUAwBu1zCplRHlVAAAAABJRU5ErkJggg.png?ex=69fe6ebe&is=69fd1d3e&hm=faaf3c1a6ed755f3edb0615f1788d7d7ccf326b34a46b1fc56746c38d44e4e79&=&format=webp&quality=lossless&width=1014&height=980">
+    </div>
+
+  <a href="dashboard.html">Dashboard</a>
     <a href="studentinfo.html">Student Info</a>
-    <a href="#">Notebooks</a>
-    <a href="index.html" style="color: #000000; margin-top: 10px;">Logout</a>
+    <a href="notebook.html">Notebooks</a>
+    <a href="index.html" class="logout-link">Logout</a>
+
 </div>
 
-<div class="container mt-4 main">
+<div class="main">
 
-    <h1 class="text-center mb-4">⋆˙⟡ My Notebooks</h1>
+    <h1>My Notebooks</h1>
 
-   
-    <div class="row g-3">
+    <div class="row">
 
-        <div class="col-md-3">
-            <div class="card text-center">
-                <h4>Filipino</h4>
-                <p>Ms. Francisco</p>
-                <button class="btn btn-open" onclick="openNotebook('Filipino')">Open</button>
+        <div class="col-lg-4 col-md-6">
+                    <div class="notebook-card">
+        <div class="card-banner filipino"></div>
+
+                <div class="card-content">
+                    <h4>Filipino</h4>
+                    <p>Ms. Francisco</p>
+
+                    <button class="btn-open" onclick="openNotebook('Filipino')">
+                     Open
+                    </button>
+                </div>
+       </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+        <div class="notebook-card">
+                <div class="card-banner english"></div>
+
+                <div class="card-content">
+                    <h4>English</h4>
+                    <p>Ms. Avila</p>
+
+           <button class="btn-open" onclick="openNotebook('English')">
+                        Open
+                    </button>
+                </div>
             </div>
         </div>
 
-        <div class="col-md-3">
-            <div class="card text-center">
-                <h4>English</h4>
-                <p>Ms. Avila</p>
-                <button class="btn btn-open" onclick="openNotebook('English')">Open</button>
+        <div class="col-lg-4 col-md-6">
+            <div class="notebook-card">
+                <div class="card-banner math"></div>
+
+                <div class="card-content">
+                    <h4>Math</h4>
+                    <p>Mr. Verba</p>
+
+                    <button class="btn-open" onclick="openNotebook('Math')">
+                        Open
+                    </button>
+                </div>
             </div>
         </div>
 
-        <div class="col-md-3">
-            <div class="card text-center">
-                <h4>Math</h4>
-                <p>Mr. Verba</p>
-                <button class="btn btn-open" onclick="openNotebook('Math')">Open</button>
+        <div class="col-lg-4 col-md-6">
+            <div class="notebook-card">
+                <div class="card-banner science"></div>
+
+                <div class="card-content">
+                    <h4>Science</h4>
+                    <p>Ms. Mendaro</p>
+
+                    <button class="btn-open" onclick="openNotebook('Science')">
+                        Open
+                    </button>
+                </div>
             </div>
         </div>
 
-        <div class="col-md-3">
-            <div class="card text-center">
-                <h4>Science</h4>
-                <p>Ms. Mendaro</p>
-                <button class="btn btn-open" onclick="openNotebook('Science')">Open</button>
-            </div>
-        </div>
+        <div class="col-lg-4 col-md-6">
+      <div class="notebook-card">
+                <div class="card-banner ict"></div>
 
-        <div class="col-md-3">
-            <div class="card text-center">
-                <h4>ICT</h4>
-                <p>Mr. Santos</p>
-                <button class="btn btn-open" onclick="openNotebook('ICT')">Open</button>
-            </div>
+                <div class="card-content">
+                    <h4>ICT</h4>
+                    <p>Mr. Santos</p>
+
+                    <button class="btn-open" onclick="openNotebook('ICT')">
+                        Open
+                    </button>
+                </div>
+     </div>
         </div>
 
     </div>
 
-    <div class="text-center mt-4">
-        <button class="btn btn-sm btn-dark" onclick="countSubjects()">Show Subjects</button>
-        <p id="output" class="mt-2" style="font-size: 0.85rem;"></p>
+    <div class="text-center mt-5">
+        <button class="btn btn-success" onclick="countSubjects()">
+            Show Subjects
+        </button>
+
+        <p id="output"></p>
     </div>
 
 </div>
 
 <script>
-function openNotebook(subject) {
+function openNotebook(subject){
     alert("Opening " + subject + " notebook");
 }
 
-function countSubjects() {
-    let subjects = ["Filipino", "English", "Math", "Science", "ICT"];
-    let text = subjects.join(", "); 
+function countSubjects(){
+ let subjects = ["Filipino","English","Math","Science","ICT"];
+    let text = "";
 
-    document.getElementById("output").innerHTML = "Subjects: " + text;
+    for(let i = 0; i < subjects.length; i++){
+        text += subjects[i] + "<br>";
+    }
+
+    document.getElementById("output").innerHTML = text;
 }
 </script>
 

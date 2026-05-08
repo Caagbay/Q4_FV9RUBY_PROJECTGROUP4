@@ -6,49 +6,84 @@
 
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
+
+
 <style>
-body {
-    
-    background-image: url('https://i.pinimg.com/1200x/e0/10/61/e010618d099b78f2c1eb4b9235993772.jpg');
-    background-size: cover;
-    background-repeat: repeat;
-    font-family: Arial, sans-serif;
-    font-size: 0.85rem; 
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
-.sidebar {
-    position: fixed;
-    left: 0;
-    top: 0;
-    width: 160px; 
-    height: 100%;
-    background-color: rgba(56, 81, 65, 0.85);
-    padding-top: 15px;
+html,body{
+    width:100%;
+    min-height:100vh;
+    font-family:Arial,sans-serif;
 }
 
-.sidebar a {
-    display: block;
-    color: white;
-    padding: 10px 15px; 
-    text-decoration: none;
-    font-size: 0.85rem;
+body{
+    background-image:url('https://i.pinimg.com/736x/4e/40/bb/4e40bb305268df8e6fb08c6b5070a25a.jpg');
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
 }
 
-.sidebar a:hover {
-    background-color: rgba(255,255,255,0.15);
+
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    width:220px;
+    height:100vh;
+    background-color:rgba(19, 34, 29, 0.781); 
+    border-right:1px solid rgba(255,255,255,0.1);
+    z-index: 1000;
+}
+
+.logo{
+    text-align:center;
+    padding:20px;
+    border-bottom:1px solid rgba(255,255,255,0.15);
+}
+
+.logo img{
+    width:90px;
+}
+
+.sidebar a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:18px 25px;
+    border-bottom:1px solid rgba(255,255,255,0.12);
+    transition:0.3s;
+}
+
+.sidebar a:hover{
+    background-color:rgba(255,255,255,0.08);
 }
 
 
 .main {
-    margin-left: 180px;
-    padding: 20px;
+    margin-left: 220px; 
+    width: calc(100% - 220px);
+    padding: 40px;
+}
+
+h1{
+    color:white;
+    text-align:center;
+    margin-bottom:40px;
+    text-shadow:2px 2px 6px black;
 }
 
 
 .card-box {
     background-color: rgba(255, 255, 255, 0.85); 
     backdrop-filter: blur(5px);
-    border-radius: 12px;
+    border-radius: 10px;
     padding: 20px;
     box-shadow: 0 3px 8px rgba(0,0,0,0.15);
 }
@@ -76,14 +111,17 @@ body {
     color: #000;
 }
 
-h5, h4 {
-    font-weight: bold;
-}
-
 .btn-mini {
     padding: 5px 12px;
     font-size: 0.75rem;
     border-radius: 8px;
+}
+
+
+.logout-fix {
+    color: white !important; 
+    margin-top: 10px;
+    border-top: 1px solid rgba(255,255,255,0.1);
 }
 </style>
 </head>
@@ -91,17 +129,21 @@ h5, h4 {
 <body>
 
 <div class="sidebar">
+    <div class="logo">
+        <img src="https://media.discordapp.net/attachments/1272862527491018796/1502086690062205050/J4KKHgAAAAZJREFUAwBu1zCplRHlVAAAAABJRU5ErkJggg.png?ex=69fe6ebe&is=69fd1d3e&hm=faaf3c1a6ed755f3edb0615f1788d7d7ccf326b34a46b1fc56746c38d44e4e79&=&format=webp&quality=lossless&width=1014&height=980">
+    </div>
+
     <a href="dashboard.html">Dashboard</a>
     <a href="studentinfo.html">Student Info</a>
     <a href="notebook.html">Notebooks</a>
-    <a href="index.html" style="color: #000000; margin-top: 10px;">Logout</a>
+    <a href="index.html" class="logout-link">Logout</a>
 </div>
 
-<div class="main container mt-3">
+<div class="main">
+
+    <h1>Student Information</h1>
 
     <div class="row g-3">
-
-    
         <div class="col-md-4">
             <div class="card-box text-center">
                 <img src="https://aphrodite.gmanetwork.com/entertainment/photos/photo/get_to_know_ian_mark_kamangkang__the_viral__pitik_pitik_queen_1774426481.jpg" class="profile-img mb-2">
@@ -111,7 +153,6 @@ h5, h4 {
             </div>
         </div>
 
-   
         <div class="col-md-8">
             <div class="card-box">
                 <h4 class="mb-3">Personal Information</h4>
@@ -137,7 +178,6 @@ h5, h4 {
                 <p class="value">+63 677 676 676</p>
             </div>
         </div>
-
     </div>
 
 </div>
